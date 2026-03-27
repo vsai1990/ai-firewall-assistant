@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Firewall Assistant</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">Hackathon-ready · AI + Systems</p>
+          <h1>AI Firewall Assistant</h1>
+          <p class="sub">
+            Turn natural language into nftables rules, then validate and explain them.
+          </p>
+        </div>
+        <span class="badge">FastAPI · OpenAI · nftables</span>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <h2>Generate</h2>
+          <label for="instruction">Instruction</label>
+          <textarea id="instruction" rows="6">Allow SSH only from 192.168.1.10</textarea>
+
+          <div class="row">
+            <div>
+              <label for="family">Family</label>
+              <select id="family">
+                <option value="inet">inet</option>
+                <option value="ip">ip</option>
+                <option value="ip6">ip6</option>
+              </select>
+            </div>
+            <div>
+              <label for="table">Table</label>
+              <input id="table" value="filter" />
+            </div>
+            <div>
+              <label for="chain">Chain</label>
+              <input id="chain" value="input" />
+            </div>
+          </div>
+
+          <button id="generateBtn">Generate rule</button>
+        </section>
+
+        <section class="panel output">
+          <div class="output-header">
+            <h2>Output</h2>
+            <button class="secondary" id="explainBtn">Explain current rule</button>
+          </div>
+          <pre id="ruleBox">Click “Generate rule” to see output here.</pre>
+          <div id="meta"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
